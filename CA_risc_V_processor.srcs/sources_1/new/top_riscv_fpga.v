@@ -8,7 +8,7 @@
 //   physical_leds: 16 LEDs, software writes them at address 0x200
 // Set MEM_FILE to "instructions.mem" for Task 1 (Lab 10 FSM), or your Task 2b .mem file.
 module top_riscv_fpga #(
-    parameter MEM_FILE = "instructions.mem",
+    parameter MEM_FILE = "task2a_fibonacci.mem",
     parameter HALF     = 50          // 100 MHz / (2*50) = 1 MHz. (HALF = 5 would give 10 MHz)
 )(
     input  wire        clk,

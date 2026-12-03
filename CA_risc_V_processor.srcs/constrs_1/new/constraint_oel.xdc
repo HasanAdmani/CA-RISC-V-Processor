@@ -113,8 +113,8 @@ set_property PACKAGE_PIN T18 [get_ports pbrst]
 set_property IOSTANDARD LVCMOS33 [get_ports pbrst]
 
 ## 1 MHz CPU clock is made inside the design (flop divider + BUFG), tell timing analysis about it
-## guarded so it never throws a critical warning if the register gets renamed
-set div_q [get_pins -quiet div_clk_reg/Q]
-if {[llength $div_q] > 0} {
-    create_generated_clock -name cpu_clk -source [get_ports clk] -divide_by 100 $div_q
-}
+create_generated_clock -name cpu_clk -source [get_ports clk] -divide_by 100 [get_pins div_clk_reg/Q]
+
+## Basys 3 configuration voltage settings (clears DRC CFGBVS-1 warning)
+set_property CFGBVS VCCO [current_design]
+set_property CONFIG_VOLTAGE 3.3 [current_design]
